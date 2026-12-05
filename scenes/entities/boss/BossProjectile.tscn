@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/boss_projectile.gd" id="1_bproj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bproj"]
+albedo_color = Color(0.28, 0.85, 1, 1)
+emission_enabled = true
+emission = Color(0.25, 0.8, 1, 1)
+emission_energy_multiplier = 2.4
+
+[sub_resource type="SphereMesh" id="SphereMesh_bproj"]
+radius = 0.34
+height = 0.68
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bproj"]
+radius = 0.38
+
+[node name="BossProjectile" type="Area3D"]
+collision_layer = 16
+collision_mask = 43
+monitorable = false
+script = ExtResource("1_bproj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_bproj")
+mesh = SubResource("SphereMesh_bproj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_bproj")

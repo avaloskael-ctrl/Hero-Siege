@@ -1,0 +1,88 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/squad_selection_ui.gd" id="1_ui"]
+
+[node name="SquadSelectionUI" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_ui")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.06, 0.1, 0.72)
+
+[node name="CenterContainer" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Root/CenterContainer"]
+custom_minimum_size = Vector2(720, 420)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/CenterContainer/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="Root/CenterContainer/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="Root/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+text = "DEFENSA DE LA CIUDADELA — SELECCIÓN DE ESCUADRÓN"
+horizontal_alignment = 1
+
+[node name="PlayerHeader" type="Label" parent="Root/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+text = "1. Elige tu Clase (1 de 5):"
+
+[node name="PlayerClassButtons" type="HBoxContainer" parent="Root/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ClassInfoLabel" type="Label" parent="Root/CenterContainer/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "Información de clase..."
+autowrap_mode = 3
+
+[node name="Separator" type="HSeparator" parent="Root/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="AllyHeader" type="Label" parent="Root/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+text = "2. Elige 3 Compañeros IA (de las 4 clases restantes):"
+
+[node name="AllyClassButtons" type="HBoxContainer" parent="Root/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AllyCountLabel" type="Label" parent="Root/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+text = "Compañeros IA seleccionados: 3 / 3"
+horizontal_alignment = 1
+
+[node name="ConfirmButton" type="Button" parent="Root/CenterContainer/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(240, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "¡COMENZAR DEFENSA!"

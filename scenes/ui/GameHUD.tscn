@@ -1,0 +1,273 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="1_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MinimapUI.tscn" id="2_minimap"]
+
+[node name="GameHUD" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1_hud")
+
+[node name="TopBar" type="PanelContainer" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 58.0
+grow_horizontal = 2
+
+[node name="HBox" type="HBoxContainer" parent="TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="CoreBox" type="VBoxContainer" parent="TopBar/HBox"]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+
+[node name="CoreHpLabel" type="Label" parent="TopBar/HBox/CoreBox"]
+layout_mode = 2
+text = "Núcleo: 1000 / 1000"
+
+[node name="CoreHpBar" type="ProgressBar" parent="TopBar/HBox/CoreBox"]
+modulate = Color(0.35, 0.82, 1, 1)
+layout_mode = 2
+max_value = 1000.0
+value = 1000.0
+show_percentage = false
+
+[node name="WaveLabel" type="Label" parent="TopBar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Preparación | Enemigos: 0 | Puertas: 0/4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EconBox" type="VBoxContainer" parent="TopBar/HBox"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+
+[node name="EconLabel" type="Label" parent="TopBar/HBox/EconBox"]
+layout_mode = 2
+text = "Oro: 100 | Nivel 1 (XP 0/100)"
+
+[node name="XpBar" type="ProgressBar" parent="TopBar/HBox/EconBox"]
+modulate = Color(0.95, 0.82, 0.3, 1)
+layout_mode = 2
+show_percentage = false
+
+[node name="NpcLabel" type="Label" parent="TopBar/HBox"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+text = "NPC: Vivo"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="EventBanner" type="MarginContainer" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.0
+offset_top = 64.0
+offset_right = 450.0
+offset_bottom = 92.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="EventLabel" type="Label" parent="EventBanner"]
+layout_mode = 2
+text = ""
+horizontal_alignment = 1
+
+[node name="BossBarPanel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -360.0
+offset_top = 96.0
+offset_right = 360.0
+offset_bottom = 152.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="BossBarPanel"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BossLabel" type="Label" parent="BossBarPanel/VBox"]
+layout_mode = 2
+text = "EL SER DE LA CIUDAD ZERO"
+horizontal_alignment = 1
+
+[node name="BossHpBar" type="ProgressBar" parent="BossBarPanel/VBox"]
+modulate = Color(0.95, 0.25, 0.45, 1)
+layout_mode = 2
+max_value = 1500.0
+value = 1500.0
+show_percentage = false
+
+[node name="PossessionPanel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -360.0
+offset_top = 96.0
+offset_right = 360.0
+offset_bottom = 148.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="PossessionLabel" type="Label" parent="PossessionPanel"]
+layout_mode = 2
+modulate = Color(0.96, 0.45, 1, 1)
+text = "¡POSESIÓN: SED DE SANGRE!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TacticalLeftPanel" type="PanelContainer" parent="."]
+offset_left = 12.0
+offset_top = 68.0
+offset_right = 278.0
+offset_bottom = 455.0
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="TacticalLeftPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="TacticalLeftPanel/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="MinimapTitle" type="Label" parent="TacticalLeftPanel/Margin/VBox"]
+layout_mode = 2
+text = "CASTILLO DUNGEON (9 PUERTAS)"
+horizontal_alignment = 1
+
+[node name="MinimapUI" parent="TacticalLeftPanel/Margin/VBox" instance=ExtResource("2_minimap")]
+layout_mode = 2
+
+[node name="TelemetryLabel" type="Label" parent="TacticalLeftPanel/Margin/VBox"]
+layout_mode = 2
+text = "Telemetría..."
+autowrap_mode = 3
+
+[node name="RightPanel" type="PanelContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -335.0
+offset_top = 68.0
+offset_right = -12.0
+offset_bottom = 265.0
+grow_horizontal = 0
+
+[node name="Margin" type="MarginContainer" parent="RightPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="RightPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AlliesLabel" type="Label" parent="RightPanel/Margin/VBox"]
+layout_mode = 2
+text = "COMPAÑEROS IA:"
+autowrap_mode = 3
+
+[node name="HSeparator" type="HSeparator" parent="RightPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="BuildsLabel" type="Label" parent="RightPanel/Margin/VBox"]
+layout_mode = 2
+text = "SINERGIAS (0): Ninguna"
+autowrap_mode = 3
+
+[node name="BottomBar" type="PanelContainer" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -112.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Margin" type="MarginContainer" parent="BottomBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 6
+
+[node name="VBox" type="VBoxContainer" parent="BottomBar/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TopRow" type="HBoxContainer" parent="BottomBar/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="PlayerTitleLabel" type="Label" parent="BottomBar/Margin/VBox/TopRow"]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+text = "Tanque"
+
+[node name="PlayerHpBar" type="ProgressBar" parent="BottomBar/Margin/VBox/TopRow"]
+modulate = Color(0.28, 0.9, 0.42, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+value = 100.0
+
+[node name="PlayerResBar" type="ProgressBar" parent="BottomBar/Margin/VBox/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+value = 0.0
+
+[node name="AbilitiesRow" type="HBoxContainer" parent="BottomBar/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SlotQ" type="Label" parent="BottomBar/Margin/VBox/AbilitiesRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "[Q] Habilidad Q"
+
+[node name="SlotW" type="Label" parent="BottomBar/Margin/VBox/AbilitiesRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "[2] Bloqueada"
+
+[node name="SlotE" type="Label" parent="BottomBar/Margin/VBox/AbilitiesRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "[E] Bloqueada"
+
+[node name="SlotR" type="Label" parent="BottomBar/Margin/VBox/AbilitiesRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "[R] Bloqueada"
+
+[node name="ButtonsRow" type="HBoxContainer" parent="BottomBar/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BtnSkillTree" type="Button" parent="BottomBar/Margin/VBox/ButtonsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "[T] ELEGIR SUBCLASE (!)"
+
+[node name="BtnShopBank" type="Button" parent="BottomBar/Margin/VBox/ButtonsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "[B] Tienda NPC y Banco"
+
+[node name="BtnSynergy" type="Button" parent="BottomBar/Margin/VBox/ButtonsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "[Y] Sinergias (0)"

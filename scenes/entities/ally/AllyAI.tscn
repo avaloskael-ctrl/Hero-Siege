@@ -1,0 +1,69 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/ally_ai.gd" id="1_ally"]
+[ext_resource type="PackedScene" path="res://scenes/entities/player/BasicAttackProjectile.tscn" id="2_proj"]
+[ext_resource type="PackedScene" path="res://scenes/entities/structures/Turret.tscn" id="3_turret"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="4_health"]
+[ext_resource type="Script" path="res://scripts/components/resource_component.gd" id="5_resource"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ally"]
+radius = 0.42
+height = 1.65
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.92, 0.48, 0.16, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+radius = 0.42
+height = 1.65
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_facing"]
+albedo_color = Color(0.9, 0.95, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_facing"]
+size = Vector3(0.28, 0.2, 0.56)
+
+[node name="AllyAI" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 13
+script = ExtResource("1_ally")
+projectile_scene = ExtResource("2_proj")
+turret_scene = ExtResource("3_turret")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("4_health")
+max_health = 115.0
+
+[node name="ResourceComponent" type="Node" parent="."]
+script = ExtResource("5_resource")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)
+shape = SubResource("CapsuleShape3D_ally")
+
+[node name="VisualPivot" type="Node3D" parent="."]
+
+[node name="BodyMesh" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)
+material_override = SubResource("StandardMaterial3D_body")
+mesh = SubResource("CapsuleMesh_body")
+
+[node name="FacingIndicator" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -0.45)
+material_override = SubResource("StandardMaterial3D_facing")
+mesh = SubResource("BoxMesh_facing")
+
+[node name="AttackOrigin" type="Marker3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -0.88)
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.5
+target_desired_distance = 0.5
+
+[node name="StatusLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+billboard = 1
+modulate = Color(0.75, 1, 0.82, 1)
+text = "[IA] Ingeniero (SEGUIR)"
+font_size = 26
+outline_size = 6

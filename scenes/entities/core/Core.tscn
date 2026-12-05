@@ -1,0 +1,55 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/core.gd" id="1_core"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="2_health"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_core"]
+height = 3.2
+radius = 1.65
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pedestal"]
+albedo_color = Color(0.32, 0.35, 0.42, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pedestal"]
+top_radius = 1.6
+bottom_radius = 1.9
+height = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_crystal"]
+albedo_color = Color(0.2, 0.72, 1, 1)
+emission_enabled = true
+emission = Color(0.15, 0.62, 1, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_crystal"]
+size = Vector3(1.5, 2.4, 1.5)
+
+[node name="Core" type="StaticBody3D"]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_core")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+max_health = 1000.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+shape = SubResource("CylinderShape3D_core")
+
+[node name="PedestalMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+material_override = SubResource("StandardMaterial3D_pedestal")
+mesh = SubResource("CylinderMesh_pedestal")
+
+[node name="CrystalMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0, 2, 0)
+material_override = SubResource("StandardMaterial3D_crystal")
+mesh = SubResource("BoxMesh_crystal")
+
+[node name="HealthLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1, 0)
+billboard = 1
+text = "NÚCLEO: 1000 / 1000"
+font_size = 48
+outline_size = 10

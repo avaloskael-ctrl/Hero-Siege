@@ -1,0 +1,8 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+.godot-mcp/runtime/
+.godot-mcp/sessions/
+.godot-mcp/generated/
+.godot-mcp/config.json
+.godot-mcp/addon-backups/

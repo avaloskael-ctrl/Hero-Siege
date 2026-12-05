@@ -1,0 +1,91 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/skill_tree_ui.gd" id="1_skill_ui"]
+
+[node name="SkillTreeUI" type="CanvasLayer"]
+layer = 12
+visible = false
+script = ExtResource("1_skill_ui")
+
+[node name="Root" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.09, 0.78)
+
+[node name="CenterContainer" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Root/CenterContainer"]
+custom_minimum_size = Vector2(940, 680)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/CenterContainer/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="Root/CenterContainer/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderLabel" type="Label" parent="Root/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+text = "ÁRBOL DE SUBCLASE Y ARMERÍA"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BranchesBox" type="HBoxContainer" parent="Root/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="WeaponSep" type="HSeparator" parent="Root/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="WeaponHeaderLabel" type="Label" parent="Root/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+text = "ARMERÍA — Arma equipada:"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="WeaponButtonsBox" type="HBoxContainer" parent="Root/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StatsSep" type="HSeparator" parent="Root/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="StatPointsLabel" type="Label" parent="Root/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+text = "MEJORAS DE STATS DEL ÁRBOL — Puntos disponibles: 0"
+horizontal_alignment = 1
+
+[node name="StatButtonsBox" type="HBoxContainer" parent="Root/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CloseButton" type="Button" parent="Root/CenterContainer/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(180, 38)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Cerrar [T / Esc]"

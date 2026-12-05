@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "godot-mcp": {
+      "command": "npx",
+      "args": [
+        "--yes",
+        "@srdarkx/godot-mcp@0.6.6",
+        "start",
+        "C:\\Users\\avalo\\OneDrive\\Documents\\nuevo-proyecto-de-juego",
+        "--tool-profile",
+        "full"
+      ]
+    }
+  }
+}

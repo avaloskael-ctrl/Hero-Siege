@@ -1,0 +1,70 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/player.gd" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/entities/player/BasicAttackProjectile.tscn" id="2_proj"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="3_health"]
+[ext_resource type="Script" path="res://scripts/components/resource_component.gd" id="4_resource"]
+[ext_resource type="PackedScene" path="res://scenes/entities/structures/Turret.tscn" id="5_turret"]
+[ext_resource type="PackedScene" path="res://scenes/entities/structures/MechWolf.tscn" id="6_wolf"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.45
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.18, 0.56, 0.88, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+radius = 0.45
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_facing"]
+albedo_color = Color(0.98, 0.82, 0.25, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_facing"]
+size = Vector3(0.32, 0.22, 0.65)
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 13
+script = ExtResource("1_player")
+projectile_scene = ExtResource("2_proj")
+turret_scene = ExtResource("5_turret")
+mech_wolf_scene = ExtResource("6_wolf")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("3_health")
+max_health = 100.0
+
+[node name="ResourceComponent" type="Node" parent="."]
+script = ExtResource("4_resource")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="VisualPivot" type="Node3D" parent="."]
+
+[node name="BodyMesh" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+material_override = SubResource("StandardMaterial3D_body")
+mesh = SubResource("CapsuleMesh_body")
+
+[node name="FacingIndicator" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -0.5)
+material_override = SubResource("StandardMaterial3D_facing")
+mesh = SubResource("BoxMesh_facing")
+
+[node name="WeaponMesh" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56, 1.0, -0.45)
+
+[node name="AttackOrigin" type="Marker3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -0.95)
+
+[node name="HealthLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 0)
+billboard = 1
+modulate = Color(0.75, 0.95, 1, 1)
+text = "Tanque | HP: 200/200 | Furia: 0"
+font_size = 30
+outline_size = 8

@@ -1,0 +1,82 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/npc.gd" id="1_npc"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="2_health"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_npc"]
+radius = 0.5
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_merchant"]
+albedo_color = Color(0.18, 0.72, 0.56, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_merchant"]
+radius = 0.45
+height = 1.75
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hat"]
+albedo_color = Color(0.95, 0.78, 0.25, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hat"]
+size = Vector3(0.6, 0.25, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cavalry"]
+albedo_color = Color(0.45, 0.48, 0.55, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_cavalry"]
+radius = 0.55
+height = 2.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_banner"]
+albedo_color = Color(0.85, 0.2, 0.2, 1)
+emission_enabled = true
+emission = Color(0.75, 0.15, 0.15, 1)
+emission_energy_multiplier = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_banner"]
+size = Vector3(0.2, 1.2, 0.7)
+
+[node name="NPC" type="StaticBody3D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_npc")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+max_health = 150.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_npc")
+
+[node name="MerchantVisual" type="Node3D" parent="."]
+
+[node name="BodyMesh" type="MeshInstance3D" parent="MerchantVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
+material_override = SubResource("StandardMaterial3D_merchant")
+mesh = SubResource("CapsuleMesh_merchant")
+
+[node name="MerchantHat" type="MeshInstance3D" parent="MerchantVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.82, 0)
+material_override = SubResource("StandardMaterial3D_hat")
+mesh = SubResource("BoxMesh_hat")
+
+[node name="CavalryVisual" type="Node3D" parent="."]
+visible = false
+
+[node name="KnightBody" type="MeshInstance3D" parent="CavalryVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+material_override = SubResource("StandardMaterial3D_cavalry")
+mesh = SubResource("CapsuleMesh_cavalry")
+
+[node name="BannerMesh" type="MeshInstance3D" parent="CavalryVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0.25)
+material_override = SubResource("StandardMaterial3D_banner")
+mesh = SubResource("BoxMesh_banner")
+
+[node name="StatusLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+billboard = 1
+text = "MERCADER (NPC): 150 / 150"
+font_size = 34
+outline_size = 8

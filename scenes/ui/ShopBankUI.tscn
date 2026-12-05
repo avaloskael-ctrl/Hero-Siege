@@ -1,0 +1,106 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/shop_bank_ui.gd" id="1_shop_ui"]
+
+[node name="ShopBankUI" type="CanvasLayer"]
+layer = 12
+visible = false
+script = ExtResource("1_shop_ui")
+
+[node name="Root" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.09, 0.78)
+
+[node name="CenterContainer" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Root/CenterContainer"]
+custom_minimum_size = Vector2(920, 520)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/CenterContainer/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="Root/CenterContainer/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="GoldHeaderLabel" type="Label" parent="Root/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+text = "TIENDA DEL NPC Y BANCO DE ORO"
+horizontal_alignment = 1
+
+[node name="Columns" type="HBoxContainer" parent="Root/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="ShopColumn" type="VBoxContainer" parent="Root/CenterContainer/Panel/Margin/VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="ShopTitle" type="Label" parent="Root/CenterContainer/Panel/Margin/VBox/Columns/ShopColumn"]
+layout_mode = 2
+text = "TIENDA DEL MERCADER"
+
+[node name="ShopItemsBox" type="VBoxContainer" parent="Root/CenterContainer/Panel/Margin/VBox/Columns/ShopColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="OwnedItemsLabel" type="Label" parent="Root/CenterContainer/Panel/Margin/VBox/Columns/ShopColumn"]
+layout_mode = 2
+text = "Ítems permanentes: Ninguno"
+autowrap_mode = 3
+
+[node name="VSep" type="VSeparator" parent="Root/CenterContainer/Panel/Margin/VBox/Columns"]
+layout_mode = 2
+
+[node name="BankColumn" type="VBoxContainer" parent="Root/CenterContainer/Panel/Margin/VBox/Columns"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BankTitle" type="Label" parent="Root/CenterContainer/Panel/Margin/VBox/Columns/BankColumn"]
+layout_mode = 2
+text = "BANCO DE ORO (1x por oleada)"
+
+[node name="BankStatusLabel" type="Label" parent="Root/CenterContainer/Panel/Margin/VBox/Columns/BankColumn"]
+layout_mode = 2
+text = "Banco disponible"
+autowrap_mode = 3
+
+[node name="BankAlliesBox" type="VBoxContainer" parent="Root/CenterContainer/Panel/Margin/VBox/Columns/BankColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="CloseButton" type="Button" parent="Root/CenterContainer/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(180, 38)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Cerrar [B / Esc]"
